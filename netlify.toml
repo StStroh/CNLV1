@@ -1,0 +1,35 @@
+[build]
+command = "npx vite build"
+publish = "dist"
+
+[[redirects]]
+from = "/api/quote"
+to = "/.netlify/functions/quote-request"
+status = 200
+
+[[redirects]]
+from = "/api/chat"
+to = "/.netlify/functions/chat"
+status = 200
+
+# Static HTML pages - prioritize these
+[[redirects]]
+from = "/thank-you"
+to = "/thank-you.html"
+status = 200
+
+[[redirects]]
+from = "/quote/thanks/"
+to = "/quote/thanks/index.html"
+status = 200
+
+[[redirects]]
+from = "/quote/thanks"
+to = "/quote/thanks/index.html"
+status = 200
+
+# SPA fallback - must be last
+[[redirects]]
+from = "/*"
+to = "/index.html"
+status = 200
